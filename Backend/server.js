@@ -5,7 +5,9 @@ import { createAdapter } from "@socket.io/redis-adapter";
 import Redis from "ioredis";
 import cors from "cors";
 
-const ALLOWED_ORIGIN = process.env.CLIENT_URL ?? "http://localhost:3000";
+const ALLOWED_ORIGIN = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",")
+  : ["http://localhost:3000"];
 const REDIS_URL      = process.env.REDIS_URL    ?? "redis://localhost:6379";
 
 const app = express();
